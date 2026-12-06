@@ -47,11 +47,11 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Install OpenGL development packages
+    - name: Install OpenGL and EGL packages
       if: runner.os == 'Linux'
       run: |
         sudo apt-get update
-        sudo apt-get install -y libgl-dev libopengl-dev
+        sudo apt-get install -y libegl1 libgl-dev libopengl-dev
 
     - name: Set reusable strings
       # Turn repeated input strings (such as the build output directory) into step outputs. These step outputs can be used throughout the workflow file.
